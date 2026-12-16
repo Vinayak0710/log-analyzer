@@ -1,0 +1,7 @@
+.venv
+.git
+.devin
+data
+__pycache__
+.pytest_cache
+*.db
