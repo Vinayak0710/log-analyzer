@@ -53,6 +53,12 @@ def test_unparsed_line_kept():
     assert e["message"] == "not a log line" and e["line_number"] == 7
 
 
+def test_impossible_date_is_unparsed():
+    e = parser.parse_line("2026-13-45 10:00:00 ERROR bad date", 1)
+    assert e["level"] == "UNPARSED" and e["timestamp"] is None
+    assert e["message"] == "2026-13-45 10:00:00 ERROR bad date"
+
+
 def test_blank_lines_skipped():
     entries = parser.parse_text("\n2026-12-01 10:00:00 INFO hi\n\n   \n2026-12-01 10:01:00 ERROR boom\n")
     assert len(entries) == 2

@@ -32,7 +32,12 @@ def parse_line(line: str, line_number: int) -> dict:
         return {"line_number": line_number, "timestamp": None,
                 "level": "UNPARSED", "message": line}
 
-    ts = datetime.strptime(match.group("ts"), "%Y-%m-%d %H:%M:%S")
+    try:
+        ts = datetime.strptime(match.group("ts"), "%Y-%m-%d %H:%M:%S")
+    except ValueError:
+        # Regex only checks shape; impossible dates (month 13) must not crash.
+        return {"line_number": line_number, "timestamp": None,
+                "level": "UNPARSED", "message": line}
     return {"line_number": line_number, "timestamp": ts.strftime("%Y-%m-%d %H:%M:%S"),
             "level": level, "message": match.group("message")}
 
