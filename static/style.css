@@ -16,6 +16,12 @@ tr:nth-child(even) td { background: #fafafa; }
 .bar { display: inline-block; width: 70%; height: 0.9rem; background: #eee;
        border-radius: 3px; vertical-align: middle; overflow: hidden; }
 .bar-fill { height: 100%; }
+/* level-* classes only set text color, so bar fills need their own backgrounds */
+.bar-fill.level-debug { background: #6a737d; }
+.bar-fill.level-info { background: #0366d6; }
+.bar-fill.level-warning { background: #b08800; }
+.bar-fill.level-error, .bar-fill.level-critical { background: #cf222e; }
+.bar-fill.level-unparsed { background: #8250df; }
 .bar-pct { margin-left: 0.5rem; font-size: 0.85rem; color: #555; }
 form { margin: 0.5rem 0 1.5rem; }
 label { display: inline-block; margin-right: 1rem; }
