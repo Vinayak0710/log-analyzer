@@ -7,11 +7,32 @@
 
 <h3>Counts per level</h3>
 <table>
-    <tr><th>Level</th><th>Count</th></tr>
+    <tr><th>Level</th><th>Count</th><th>Share</th></tr>
     {% for c in counts %}
-    <tr><td class="level-{{ c.level|lower }}">{{ c.level }}</td><td>{{ c.count }}</td></tr>
+    {% set pct = (c.count / upload.total_lines * 100)|round(1) %}
+    <tr>
+        <td class="level-{{ c.level|lower }}">{{ c.level }}</td>
+        <td>{{ c.count }}</td>
+        <td class="bar-cell">
+            <div class="bar"><div class="bar-fill level-{{ c.level|lower }}"
+                 style="width: {{ pct }}%"></div></div>
+            <span class="bar-pct">{{ pct }}%</span>
+        </td>
+    </tr>
     {% endfor %}
 </table>
+
+<h3>Top repeated problems</h3>
+{% if top_messages %}
+<table>
+    <tr><th>Message</th><th>Count</th></tr>
+    {% for m in top_messages %}
+    <tr><td>{{ m.message }}</td><td>{{ m.count }}</td></tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No errors found</p>
+{% endif %}
 
 <h3>Filter</h3>
 <form method="get" action="{{ url_for('upload_detail', upload_id=upload.id) }}">

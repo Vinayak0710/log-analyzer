@@ -78,6 +78,17 @@ def get_level_counts(upload_id: int) -> list[sqlite3.Row]:
         ).fetchall()
 
 
+def get_top_messages(upload_id: int, limit: int = 5) -> list[sqlite3.Row]:
+    """Most frequent ERROR/CRITICAL messages — repeats usually mean one bug."""
+    with _connect() as conn:
+        return conn.execute(
+            "SELECT message, COUNT(*) AS count FROM log_entries"
+            " WHERE upload_id = ? AND level IN ('ERROR', 'CRITICAL')"
+            " GROUP BY message ORDER BY count DESC, message LIMIT ?",
+            (upload_id, limit),
+        ).fetchall()
+
+
 def get_entries(upload_id: int, level: str | None, start: str | None,
                 end: str | None, keyword: str | None,
                 limit: int = 500) -> tuple[list[sqlite3.Row], int]:

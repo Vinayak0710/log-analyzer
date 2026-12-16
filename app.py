@@ -106,9 +106,11 @@ def upload_detail(upload_id):
     rows, total = db.get_entries(
         upload_id, filters["level"], start, end, filters["keyword"])
     counts = db.get_level_counts(upload_id)
+    top_messages = db.get_top_messages(upload_id)
     return render_template(
         "upload_detail.html", upload=upload, counts=counts, rows=rows,
-        total=total, limit=500, filters=filters, levels=LEVELS)
+        total=total, limit=500, filters=filters, levels=LEVELS,
+        top_messages=top_messages)
 
 
 if __name__ == "__main__":

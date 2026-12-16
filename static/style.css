@@ -12,6 +12,11 @@ tr:nth-child(even) td { background: #fafafa; }
 .flash { padding: 0.6rem 1rem; border-radius: 4px; }
 .flash-error { background: #ffebe9; border: 1px solid #cf222e; }
 .flash-warning { background: #fff8c5; border: 1px solid #d4a72c; }
+.bar-cell { width: 40%; }
+.bar { display: inline-block; width: 70%; height: 0.9rem; background: #eee;
+       border-radius: 3px; vertical-align: middle; overflow: hidden; }
+.bar-fill { height: 100%; }
+.bar-pct { margin-left: 0.5rem; font-size: 0.85rem; color: #555; }
 form { margin: 0.5rem 0 1.5rem; }
 label { display: inline-block; margin-right: 1rem; }
 input, select, button { font: inherit; padding: 0.25rem 0.4rem; }
