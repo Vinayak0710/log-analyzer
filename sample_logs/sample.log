@@ -1,0 +1,32 @@
+2026-12-01 00:00:37 DEBUG message number 1 - sample log line
+2026-12-01 00:01:14 DEBUG message number 2 - sample log line
+2026-12-01 00:01:51,123 DEBUG message number 3 - sample log line
+2026-12-01 00:02:28 DEBUG message number 4 - sample log line
+2026-12-01 00:03:05 DEBUG message number 5 - sample log line
+2026-12-01 00:03:42,246 DEBUG message number 6 - sample log line
+2026-12-01 00:04:19 DEBUG message number 7 - sample log line
+2026-12-01 00:04:56 DEBUG message number 8 - sample log line
+2026-12-01 00:05:33,369 INFO message number 9 - sample log line
+2026-12-01 00:06:10 INFO message number 10 - sample log line
+this is not a log line at all
+2026-12-01 00:06:47 INFO message number 11 - sample log line
+2026-12-01 00:07:24,492 INFO message number 12 - sample log line
+2026-12-01 00:08:01 INFO message number 13 - sample log line
+2026-12-01 00:08:38 INFO message number 14 - sample log line
+2026-12-01 00:09:15,615 INFO message number 15 - sample log line
+2026-12-01 00:09:52 INFO message number 16 - sample log line
+2026-12-01 00:10:29 INFO message number 17 - sample log line
+2026-12-01 00:11:06,738 INFO message number 18 - sample log line
+2026-12-01 00:11:43 INFO message number 19 - sample log line
+2026-12-01 00:12:20 INFO message number 20 - sample log line
+2026-12-01 00:12:57,861 WARNING message number 21 - sample log line
+2026-12-01 00:13:34 WARNING message number 22 - sample log line
+2026-12-01 00:14:11 WARNING message number 23 - sample log line
+2026-12-01 00:14:48,984 WARNING message number 24 - sample log line
+  --- garbage ---  
+2026-12-01 00:15:25 WARNING message number 25 - sample log line
+2026-12-01 00:16:02 WARNING message number 26 - sample log line
+2026-12-01 00:16:40,107 ERROR message number 27 - sample log line
+2026-12-01 00:17:17 ERROR message number 28 - sample log line
+2026-12-01 00:17:54 ERROR message number 29 - sample log line
+2026-12-01 00:18:31,230 ERROR message number 30 - sample log line

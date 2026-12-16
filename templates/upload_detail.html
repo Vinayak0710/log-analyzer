@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Upload #{{ upload.id }} - Log Analyzer{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index') }}">&larr; All uploads</a></p>
+<h2>{{ upload.filename }}</h2>
+<p>Uploaded: {{ upload.uploaded_at }} &middot; {{ upload.total_lines }} lines</p>
+
+<h3>Counts per level</h3>
+<table>
+    <tr><th>Level</th><th>Count</th></tr>
+    {% for c in counts %}
+    <tr><td class="level-{{ c.level|lower }}">{{ c.level }}</td><td>{{ c.count }}</td></tr>
+    {% endfor %}
+</table>
+
+<h3>Filter</h3>
+<form method="get" action="{{ url_for('upload_detail', upload_id=upload.id) }}">
+    <label>Level
+        <select name="level">
+            <option value="">All</option>
+            {% for lvl in levels %}
+            <option value="{{ lvl }}" {% if filters.level == lvl %}selected{% endif %}>{{ lvl }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>From <input type="datetime-local" name="start" value="{{ filters.start or '' }}"></label>
+    <label>To <input type="datetime-local" name="end" value="{{ filters.end or '' }}"></label>
+    <label>Keyword <input type="text" name="keyword" value="{{ filters.keyword or '' }}"></label>
+    <button type="submit">Filter</button>
+</form>
+
+<p>Showing {{ rows|length }} of {{ total }} matching lines{% if total >= limit %} (limit {{ limit }}){% endif %}</p>
+<table>
+    <tr><th>Line</th><th>Timestamp</th><th>Level</th><th>Message</th></tr>
+    {% for r in rows %}
+    <tr>
+        <td>{{ r.line_number }}</td>
+        <td>{{ r.timestamp or "—" }}</td>
+        <td class="level-{{ r.level|lower }}">{{ r.level }}</td>
+        <td>{{ r.message }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

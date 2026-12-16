@@ -1,0 +1,48 @@
+2026-12-01 00:18:42 INFO messy entry 0
+junk line here
+2026-12-01 00:18:53 ERROR messy entry 1
+still junk
+2026-12-01 00:19:04 DEBUG messy entry 2
+### not a log
+2026-12-01 00:19:15 WARNING messy entry 3
+another bad line
+2026-12-01 00:19:26 INFO messy entry 4
+not a timestamp
+2026-12-01 00:19:37 ERROR messy entry 5
+random text
+2026-12-01 00:19:48 DEBUG messy entry 6
+xxx
+2026-12-01 00:19:59 WARNING messy entry 7
+broken
+2026-12-01 00:20:10 INFO messy entry 8
+meh
+2026-12-01 00:20:21 ERROR messy entry 9
+fail?
+2026-12-01 00:20:32 DEBUG messy entry 10
+nonsense
+2026-12-01 00:20:43 WARNING messy entry 11
+nope
+2026-12-01 00:20:54 INFO messy entry 12
+wut
+2026-12-01 00:21:05 ERROR messy entry 13
+zzz
+2026-12-01 00:21:16 DEBUG messy entry 14
+qqq
+2026-12-01 00:21:27 WARNING messy entry 15
+no timestamp here
+2026-12-01 00:21:38 INFO messy entry 16
+bad
+2026-12-01 00:21:49 ERROR messy entry 17
+stuff
+2026-12-01 00:22:00 DEBUG messy entry 18
+junk2
+2026-12-01 00:22:11 WARNING messy entry 19
+junk3
+2026-12-01 00:22:22 INFO messy entry 20
+??
+2026-12-01 00:22:33 ERROR messy entry 21
+--
+2026-12-01 00:22:44 DEBUG messy entry 22
+!!
+2026-12-01 00:22:55 WARNING messy entry 23
+oops

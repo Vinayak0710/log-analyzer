@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Upload a log file</h2>
+<form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".log,.txt" required>
+    <button type="submit">Upload</button>
+</form>
+
+<h2>Past uploads</h2>
+{% if uploads %}
+<table>
+    <tr><th>ID</th><th>Filename</th><th>Uploaded</th><th>Lines</th></tr>
+    {% for u in uploads %}
+    <tr>
+        <td><a href="{{ url_for('upload_detail', upload_id=u.id) }}">{{ u.id }}</a></td>
+        <td>{{ u.filename }}</td>
+        <td>{{ u.uploaded_at }}</td>
+        <td>{{ u.total_lines }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No uploads yet.</p>
+{% endif %}
+{% endblock %}

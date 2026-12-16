@@ -1,0 +1,17 @@
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; color: #222; }
+a { color: #0366d6; }
+table { border-collapse: collapse; margin: 1rem 0; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 0.35rem 0.6rem; text-align: left; font-size: 0.9rem; }
+th { background: #f4f4f4; }
+tr:nth-child(even) td { background: #fafafa; }
+.level-debug { color: #6a737d; }
+.level-info { color: #0366d6; }
+.level-warning { color: #b08800; }
+.level-error, .level-critical { color: #cf222e; font-weight: bold; }
+.level-unparsed { color: #8250df; font-style: italic; }
+.flash { padding: 0.6rem 1rem; border-radius: 4px; }
+.flash-error { background: #ffebe9; border: 1px solid #cf222e; }
+.flash-warning { background: #fff8c5; border: 1px solid #d4a72c; }
+form { margin: 0.5rem 0 1.5rem; }
+label { display: inline-block; margin-right: 1rem; }
+input, select, button { font: inherit; padding: 0.25rem 0.4rem; }
